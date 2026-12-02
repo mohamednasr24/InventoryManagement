@@ -1,0 +1,9 @@
+﻿.git
+.github
+.vs
+bin
+obj
+*.user
+appsettings.json
+appsettings.Development.json
+.env

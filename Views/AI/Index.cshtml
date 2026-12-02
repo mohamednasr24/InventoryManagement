@@ -1,0 +1,116 @@
+﻿@model AIViewModel
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <h2 class="text-center mb-3">
+                        AI Inventory Assistant
+                    </h2>
+
+                    <p class="text-center text-muted">
+                        Ask questions about products, stock,
+                        prices and categories.
+                    </p>
+
+                    <form asp-action="Ask"
+                          method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger">
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Question"
+                                   class="form-label">
+                                Your Question
+                            </label>
+
+                            <textarea asp-for="Question"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Example: Which products are low in stock?">
+                            </textarea>
+
+                            <span asp-validation-for="Question"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-dark w-100">
+                            Ask AI
+                        </button>
+
+                    </form>
+
+                    @if (!string.IsNullOrWhiteSpace(Model?.Answer))
+                    {
+                        <div class="alert alert-info mt-4">
+
+                            <h5>AI Answer</h5>
+
+                            <p style="white-space: pre-line;">
+                                @Model.Answer
+                            </p>
+
+                        </div>
+                    }
+
+                    <div class="mt-4">
+
+                        <h5>Try asking:</h5>
+
+                        <ul>
+
+                            <li>
+                                Which products are low in stock?
+                            </li>
+
+                            <li>
+                                What products are in the Electronics category?
+                            </li>
+
+                            <li>
+                                Which product has the highest quantity?
+                            </li>
+
+                            <li>
+                                Give me a summary of the inventory.
+                            </li>
+
+                            <li>
+                                What is the price of the Laptop?
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                    <a asp-controller="Product"
+                       asp-action="Index"
+                       class="btn btn-secondary">
+                        Back to Products
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

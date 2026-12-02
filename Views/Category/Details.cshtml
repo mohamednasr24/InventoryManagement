@@ -1,0 +1,80 @@
+﻿@model Category
+
+<div class="container mt-5">
+
+    <h2>Category Details</h2>
+
+    <div class="card shadow mt-4">
+
+        <div class="card-body">
+
+            <h3>@Model.Name</h3>
+
+            <p>
+                <strong>ID:</strong>
+                @Model.CategoryId
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                @Model.Description
+            </p>
+
+            <hr />
+
+            <h4>Products</h4>
+
+            @if (Model.Products.Any())
+            {
+                <table class="table table-bordered">
+
+                    <thead>
+
+                        <tr>
+                            <th>Title</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (Product product in Model.Products)
+                        {
+                            <tr>
+
+                                <td>@product.Title</td>
+
+                                <td>@product.Price</td>
+
+                                <td>@product.Quantity</td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+            }
+            else
+            {
+                <p>No products in this category.</p>
+            }
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Back
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.CategoryId"
+               class="btn btn-warning">
+                Edit
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

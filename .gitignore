@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.log
+*.nupkg
+
+appsettings.json
+appsettings.Development.json
+.env

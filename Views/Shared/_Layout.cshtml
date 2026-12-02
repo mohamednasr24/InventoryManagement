@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>Inventory Management</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+        <div class="container">
+
+            <a class="navbar-brand"
+               asp-controller="Product"
+               asp-action="Index">
+                Inventory Management
+            </a>
+
+            <div>
+
+                @if (Context.Session.GetInt32("UserId") != null)
+                {
+                    <span class="text-white me-3">
+                        Welcome,
+                        @Context.Session.GetString("UserName")
+                    </span>
+
+                    <a class="btn btn-outline-light btn-sm me-2"
+                       asp-controller="Product"
+                       asp-action="Index">
+                        Products
+                    </a>
+
+                    <a class="btn btn-outline-light btn-sm me-2"
+                       asp-controller="Category"
+                       asp-action="Index">
+                        Categories
+                    </a>
+
+                    <a class="btn btn-outline-light btn-sm me-2"
+                       asp-controller="AI"
+                       asp-action="Index">
+                        AI Assistant
+                    </a>
+
+                    <a class="btn btn-danger btn-sm"
+                       asp-controller="User"
+                       asp-action="Logout">
+                        Logout
+                    </a>
+                }
+                else
+                {
+                    <a class="btn btn-outline-light btn-sm me-2"
+                       asp-controller="User"
+                       asp-action="Login">
+                        Login
+                    </a>
+
+                    <a class="btn btn-primary btn-sm"
+                       asp-controller="User"
+                       asp-action="Register">
+                        Register
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <main>
+
+        @RenderBody()
+
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

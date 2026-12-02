@@ -1,0 +1,55 @@
+﻿@model Product
+
+<div class="container mt-5">
+
+    <h2>Product Details</h2>
+
+    <div class="card shadow mt-4">
+
+        <div class="card-body">
+
+            <h3>@Model.Title</h3>
+
+            <hr />
+
+            <p>
+                <strong>Product ID:</strong>
+                @Model.ProductId
+            </p>
+
+            <p>
+                <strong>Price:</strong>
+                @Model.Price
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                @Model.Description
+            </p>
+
+            <p>
+                <strong>Quantity:</strong>
+                @Model.Quantity
+            </p>
+
+            <p>
+                <strong>Category:</strong>
+                @Model.Category?.Name
+            </p>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Back
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.ProductId"
+               class="btn btn-warning">
+                Edit
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
